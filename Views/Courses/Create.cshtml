@@ -1,0 +1,160 @@
+@model CoursesCatalog.Mvc.ViewModels.CourseCreateViewModel
+
+@{
+    ViewData["Title"] = "Thêm Khóa học mới";
+}
+
+<div style="margin-bottom:24px;">
+    <a class="btn btn-ghost btn-sm" asp-controller="Courses" asp-action="Index">
+        ← Quay lại danh sách
+    </a>
+</div>
+
+<div class="page-header">
+    <div class="page-eyebrow">✏️ Create</div>
+    <h1 class="page-title">Thêm Khóa học mới</h1>
+    <p class="page-subtitle">Điền đầy đủ thông tin khóa học bên dưới</p>
+</div>
+
+<div class="form-layout">
+    <div class="form-box">
+        <form asp-controller="Courses" asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+            @* Bài tập 2: user tự nhập mã khóa học *@
+            <div class="form-group">
+                <label asp-for="CourseCode">Mã khóa học <span style="color:var(--danger)">*</span></label>
+                <input asp-for="CourseCode"
+                       class="form-control"
+                       placeholder="Ví dụ: CS501" />
+                <span asp-validation-for="CourseCode" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Name">Tên khóa học <span style="color:var(--danger)">*</span></label>
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Ví dụ: Lập trình Microservices" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Department">Khoa / Bộ môn <span style="color:var(--danger)">*</span></label>
+                    <input asp-for="Department"
+                           class="form-control"
+                           placeholder="Ví dụ: Công nghệ thông tin" />
+                    <span asp-validation-for="Department" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Instructor">Giảng viên <span style="color:var(--danger)">*</span></label>
+                    <input asp-for="Instructor"
+                           class="form-control"
+                           placeholder="Ví dụ: TS. Nguyễn Văn A" />
+                    <span asp-validation-for="Instructor" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Credits">Số tín chỉ <span style="color:var(--danger)">*</span></label>
+                    <input asp-for="Credits"
+                           class="form-control"
+                           type="number" min="1" max="10"
+                           placeholder="1 – 10" />
+                    <span asp-validation-for="Credits" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Capacity">Sĩ số tối đa <span style="color:var(--danger)">*</span></label>
+                    <input asp-for="Capacity"
+                           class="form-control"
+                           type="number" min="1"
+                           placeholder="Ví dụ: 50" />
+                    <span asp-validation-for="Capacity" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TuitionFee">Học phí (₫) <span style="color:var(--danger)">*</span></label>
+                <input asp-for="TuitionFee"
+                       class="form-control"
+                       type="number" min="0" step="100000"
+                       placeholder="Ví dụ: 3000000" />
+                <span asp-validation-for="TuitionFee" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Schedule">Lịch học <span style="color:var(--danger)">*</span></label>
+                <input asp-for="Schedule"
+                       class="form-control"
+                       placeholder="Ví dụ: Thứ 2 & 4 — 07:30–09:00" />
+                <span asp-validation-for="Schedule" class="text-danger"></span>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary" type="submit">
+                    💾 Lưu khóa học
+                </button>
+                <a class="btn btn-ghost"
+                   asp-controller="Courses"
+                   asp-action="Index">
+                    Hủy bỏ
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div>
+        <div class="info-box">
+            <h3>📌 Model Binding từ Form POST</h3>
+            <p>
+                Khi bấm <strong>Lưu khóa học</strong>, ASP.NET Core đọc
+                các <code style="color:var(--accent);">input</code> trong form và tự
+                map vào <strong>CourseCreateViewModel</strong>.
+            </p>
+            <p>
+                Ví dụ: input có <code style="color:var(--accent);">asp-for="Name"</code>
+                sẽ bind vào property <strong>Name</strong> của ViewModel.
+            </p>
+            <p>
+                Nếu <code>ModelState.IsValid</code> = true, khóa học được thêm
+                và app <strong>RedirectToAction → Index</strong>.
+            </p>
+        </div>
+
+        <div class="info-box mt-16">
+            <h3>✅ Validation rules</h3>
+            <ul style="padding-left:18px; color:var(--text-muted); font-size:14px; line-height:2;">
+                <li>Mã khóa học: bắt buộc, tối đa 20 ký tự</li>
+                <li>Tên khóa học: bắt buộc</li>
+                <li>Khoa / Bộ môn: bắt buộc</li>
+                <li>Giảng viên: bắt buộc</li>
+                <li>Số tín chỉ: 1 – 10</li>
+                <li>Sĩ số tối đa: &gt; 0</li>
+                <li>Học phí: ≥ 0</li>
+                <li>Lịch học: bắt buộc</li>
+            </ul>
+        </div>
+
+        <div class="info-box mt-16">
+            <h3>🔗 Sample data</h3>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.9;">
+                <strong>Mã KH:</strong> CS501<br>
+                <strong>Tên:</strong> Lập trình Microservices<br>
+                <strong>Khoa:</strong> Công nghệ thông tin<br>
+                <strong>GV:</strong> TS. Nguyễn Văn A<br>
+                <strong>TC:</strong> 3 &nbsp;|&nbsp; <strong>Sĩ số:</strong> 40<br>
+                <strong>Học phí:</strong> 3500000<br>
+                <strong>Lịch:</strong> Thứ 5 — 13:00–16:00
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

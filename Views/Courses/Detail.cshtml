@@ -1,0 +1,93 @@
+@model CoursesCatalog.Mvc.ViewModels.CourseListItemViewModel
+
+@{
+    ViewData["Title"] = Model.Name;
+    var pct = Model.Capacity > 0 ? (int)((double)Model.Enrolled / Model.Capacity * 100) : 0;
+    var fillClass = pct >= 100 ? "fill-danger" : pct >= 80 ? "fill-warning" : "";
+}
+
+<div style="margin-bottom:24px;">
+    <a class="btn btn-ghost btn-sm" asp-controller="Courses" asp-action="Index">
+        ← Quay lại danh sách
+    </a>
+</div>
+
+<div class="page-header">
+    <div class="page-eyebrow">Chi tiết Khóa học</div>
+    <h1 class="page-title">@Model.Name</h1>
+</div>
+
+<div class="detail-grid">
+    <div>
+        <div class="detail-card">
+            <div class="detail-card-header">
+                <div class="flex items-center gap-8 mb-8">
+                    <span class="course-code">@Model.CourseCode</span>
+                    <span class="badge @Model.EnrollmentBadgeClass">@Model.EnrollmentStatus</span>
+                    @if (!Model.IsActive)
+                    {
+                        <span class="badge badge-neutral">Ngừng hoạt động</span>
+                    }
+                </div>
+                <h2 style="font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--text); margin:0;">@Model.Name</h2>
+            </div>
+            <div class="detail-card-body">
+                <div class="detail-row">
+                    <span class="detail-key">🏛 Khoa / Bộ môn</span>
+                    <span class="detail-val"><span class="dept-tag">@Model.Department</span></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">👨‍🏫 Giảng viên</span>
+                    <span class="detail-val">@Model.Instructor</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">📚 Số tín chỉ</span>
+                    <span class="detail-val text-accent">@Model.Credits TC</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">💰 Học phí</span>
+                    <span class="detail-val text-accent">@Model.TuitionFee.ToString("N0") ₫</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">🕐 Lịch học</span>
+                    <span class="detail-val">@Model.Schedule</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">👥 Sĩ số</span>
+                    <span class="detail-val">@Model.Enrolled / @Model.Capacity sinh viên</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="info-box" style="margin-bottom:20px;">
+            <h3>📊 Tình trạng đăng ký</h3>
+            <div class="enrollment-bar-wrap mt-8">
+                <div class="enrollment-label">
+                    <span>Đã đăng ký</span>
+                    <span style="color:var(--accent); font-weight:700;">@pct%</span>
+                </div>
+                <div class="enrollment-bar" style="height:8px;">
+                    <div class="enrollment-fill @fillClass" style="width:@(Math.Min(pct,100))%"></div>
+                </div>
+                <p style="color:var(--text-muted); font-size:13px; margin-top:10px;">
+                    Còn <strong class="text-accent">@(Model.Capacity - Model.Enrolled)</strong> chỗ trống
+                </p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>🔗 Thao tác nhanh</h3>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+                <a class="btn btn-ghost"
+                   href="/Courses/Search?department=@Uri.EscapeDataString(Model.Department)">
+                    🔍 Tìm khóa học cùng khoa
+                </a>
+                <a class="btn btn-outline" asp-controller="Courses" asp-action="Create">
+                    ✏️ Thêm khóa học mới
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — CoursesCatalog</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <div class="brand-icon">🎓</div>
+                <span class="brand-name">Courses<span>Catalog</span></span>
+            </a>
+
+            <nav class="main-nav">
+                <a asp-controller="Home"    asp-action="Index">Home</a>
+                <a asp-controller="Courses" asp-action="Index">Danh sách</a>
+                <a asp-controller="Courses" asp-action="Stats">Thống kê</a>
+                <a asp-controller="Courses" asp-action="Search">Tìm kiếm</a>
+                <a asp-controller="Courses" asp-action="Create" class="btn btn-primary btn-sm" style="margin-left:8px;">+ Thêm khóa học</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    <span class="alert-icon">✅</span>
+                    <span>@TempData["SuccessMessage"]</span>
+                </div>
+            }
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2025 CoursesCatalog — Mini Student Course Catalog MVC (Lab03)</span>
+            <span>ASP.NET Core MVC</span>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

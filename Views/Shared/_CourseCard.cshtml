@@ -1,0 +1,55 @@
+@model CoursesCatalog.Mvc.ViewModels.CourseListItemViewModel
+
+@{
+    var pct = Model.Capacity > 0 ? (int)((double)Model.Enrolled / Model.Capacity * 100) : 0;
+    var fillClass = pct >= 100 ? "fill-danger" : pct >= 80 ? "fill-warning" : "";
+}
+
+<div class="course-card">
+    <div class="card-header">
+        <span class="course-code">@Model.CourseCode</span>
+        <span class="badge @Model.EnrollmentBadgeClass">@Model.EnrollmentStatus</span>
+    </div>
+
+    <h3 class="course-title">@Model.Name</h3>
+
+    <p class="course-meta">
+        <span class="course-meta-icon">🏛</span>
+        <span class="dept-tag">@Model.Department</span>
+    </p>
+    <p class="course-meta">
+        <span class="course-meta-icon">👨‍🏫</span>
+        @Model.Instructor
+    </p>
+    <p class="course-meta">
+        <span class="course-meta-icon">🕐</span>
+        @Model.Schedule
+    </p>
+
+    <div class="course-price">
+        @Model.TuitionFee.ToString("N0") ₫
+        <small>/ @Model.Credits tín chỉ</small>
+    </div>
+
+    <div class="enrollment-bar-wrap">
+        <div class="enrollment-label">
+            <span>Sĩ số đăng ký</span>
+            <span>@Model.Enrolled / @Model.Capacity</span>
+        </div>
+        <div class="enrollment-bar">
+            <div class="enrollment-fill @fillClass" style="width: @(Math.Min(pct,100))%"></div>
+        </div>
+    </div>
+
+    <div class="card-footer">
+        <a class="btn btn-outline btn-sm"
+           asp-controller="Courses"
+           asp-action="Detail"
+           asp-route-id="@Model.Id">Chi tiết</a>
+
+        @if (!Model.IsActive)
+        {
+            <span class="badge badge-neutral">Ngừng hoạt động</span>
+        }
+    </div>
+</div>

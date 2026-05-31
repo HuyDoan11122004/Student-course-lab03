@@ -1,0 +1,38 @@
+@model List<CoursesCatalog.Mvc.ViewModels.CourseListItemViewModel>
+
+@{
+    ViewData["Title"] = "Danh sách Khóa học";
+}
+
+<div class="page-header-row">
+    <div class="page-header">
+        <div class="page-eyebrow">📋 Course List</div>
+        <h1 class="page-title">Danh sách Khóa học</h1>
+        <p class="page-subtitle">@Model.Count khóa học trong hệ thống</p>
+    </div>
+    <div class="flex gap-8 items-center" style="flex-wrap:wrap; margin-top:8px;">
+        <a class="btn btn-ghost" asp-controller="Courses" asp-action="Search">🔍 Tìm kiếm</a>
+        <a class="btn btn-primary" asp-controller="Courses" asp-action="Create">+ Thêm khóa học</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <div class="empty-title">Chưa có khóa học nào</div>
+        <div class="empty-subtitle">Hãy thêm khóa học đầu tiên!</div>
+        <div style="margin-top:20px;">
+            <a class="btn btn-primary" asp-controller="Courses" asp-action="Create">+ Thêm ngay</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="course-grid">
+        @foreach (var course in Model)
+        {
+            <partial name="_CourseCard" model="course" />
+        }
+    </div>
+}

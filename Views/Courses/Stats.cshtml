@@ -1,0 +1,80 @@
+@model CoursesCatalog.Mvc.ViewModels.CourseStatsViewModel
+
+@{
+    ViewData["Title"] = "Thống kê Khóa học";
+    var fillPct = Model.TotalCapacity > 0
+        ? (int)((double)Model.TotalEnrolled / Model.TotalCapacity * 100)
+        : 0;
+}
+
+<div class="page-header">
+    <div class="page-eyebrow">📊 Analytics</div>
+    <h1 class="page-title">Thống kê Khóa học</h1>
+    <p class="page-subtitle">Tổng quan toàn bộ hệ thống</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">@Model.TotalCourses</div>
+        <div class="stat-label">Tổng số khóa học</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value text-success">@Model.ActiveCourses</div>
+        <div class="stat-label">Khóa đang hoạt động</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">@Model.TotalEnrolled</div>
+        <div class="stat-label">Sinh viên đã đăng ký</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value text-accent">@fillPct%</div>
+        <div class="stat-label">Tỷ lệ lấp đầy</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" style="font-size:24px;">@Model.AverageTuition.ToString("N0") ₫</div>
+        <div class="stat-label">Học phí trung bình</div>
+    </div>
+</div>
+
+<div class="page-header" style="margin-top:20px;">
+    <h2 style="font-family:'Syne',sans-serif; font-size:22px; font-weight:700; color:var(--text);">
+        Thống kê theo Khoa / Bộ môn
+    </h2>
+</div>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Khoa / Bộ môn</th>
+                <th>Số khóa học</th>
+                <th>Sinh viên đăng ký</th>
+                <th>Tỷ lệ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.ByDepartment.Count; i++)
+            {
+                var d = Model.ByDepartment[i];
+                var dPct = Model.TotalCourses > 0
+                    ? (int)((double)d.CourseCount / Model.TotalCourses * 100)
+                    : 0;
+                <tr>
+                    <td style="color:var(--text-dim);">@(i + 1)</td>
+                    <td><span class="dept-tag">@d.Department</span></td>
+                    <td style="font-weight:700; color:var(--accent);">@d.CourseCount</td>
+                    <td>@d.TotalEnrolled</td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div class="enrollment-bar" style="width:80px; flex-shrink:0;">
+                                <div class="enrollment-fill" style="width:@dPct%"></div>
+                            </div>
+                            <span style="font-size:13px; color:var(--text-muted);">@dPct%</span>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

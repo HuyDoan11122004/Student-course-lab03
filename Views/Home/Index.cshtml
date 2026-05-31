@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="hero">
+    <div class="hero-badge">🎓 Mini Student Course Catalog</div>
+    <h1>Quản lý<br><span class="gradient-text">Khóa học</span><br>Sinh viên</h1>
+    <p class="hero-sub">
+        Hệ thống quản lý khóa học hiện đại — tra cứu, đăng ký, thêm mới dễ dàng.
+        Được xây dựng bằng ASP.NET Core MVC (Lab03).
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary"
+           asp-controller="Courses" asp-action="Index">
+            📚 Xem danh sách khóa học
+        </a>
+        <a class="btn btn-ghost"
+           asp-controller="Courses" asp-action="Create">
+            + Thêm khóa học mới
+        </a>
+    </div>
+
+    <div class="quick-links">
+        <a class="quick-link-card" asp-controller="Courses" asp-action="Index">
+            <div class="quick-link-icon">📋</div>
+            <div class="quick-link-title">Danh sách</div>
+            <div class="quick-link-sub">Xem toàn bộ khóa học</div>
+        </a>
+        <a class="quick-link-card" asp-controller="Courses" asp-action="Stats">
+            <div class="quick-link-icon">📊</div>
+            <div class="quick-link-title">Thống kê</div>
+            <div class="quick-link-sub">Tổng quan tồn kho & sĩ số</div>
+        </a>
+        <a class="quick-link-card" asp-controller="Courses" asp-action="Search">
+            <div class="quick-link-icon">🔍</div>
+            <div class="quick-link-title">Tìm kiếm</div>
+            <div class="quick-link-sub">Tra cứu theo tên, khoa, học phí</div>
+        </a>
+        <a class="quick-link-card" asp-controller="Courses" asp-action="Create">
+            <div class="quick-link-icon">✏️</div>
+            <div class="quick-link-title">Thêm mới</div>
+            <div class="quick-link-sub">Tạo khóa học mới</div>
+        </a>
+    </div>
+</div>

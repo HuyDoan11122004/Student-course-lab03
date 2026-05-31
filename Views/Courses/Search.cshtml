@@ -1,0 +1,89 @@
+@model CoursesCatalog.Mvc.ViewModels.CourseSearchViewModel
+
+@{
+    ViewData["Title"] = "Tìm kiếm Khóa học";
+}
+
+<div class="page-header">
+    <div class="page-eyebrow">🔍 Search</div>
+    <h1 class="page-title">Tìm kiếm Khóa học</h1>
+    <p class="page-subtitle">
+        Tìm theo tên, mã, giảng viên, khoa hoặc học phí
+        @* Bài tập 1: giải thích thêm trường tìm kiếm *@
+    </p>
+</div>
+
+<div class="search-layout">
+    
+    <aside>
+        <div class="form-box">
+            <h3 style="font-family:'Syne',sans-serif; font-size:16px; font-weight:700;
+                       color:var(--text); margin-bottom:20px;">Bộ lọc</h3>
+
+            <form asp-controller="Courses" asp-action="Search" method="get">
+
+                <div class="form-group">
+                    <label asp-for="Keyword">Từ khóa</label>
+                    <input asp-for="Keyword"
+                           class="form-control"
+                           placeholder="Tên KH, mã KH, giảng viên..." />
+                </div>
+
+                @* Bài tập 1: thêm tìm kiếm theo Khoa *@
+                <div class="form-group">
+                    <label asp-for="Department">Khoa / Bộ môn</label>
+                    <input asp-for="Department"
+                           class="form-control"
+                           placeholder="Ví dụ: Công nghệ thông tin" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="MinFee">Học phí tối thiểu (₫)</label>
+                    <input asp-for="MinFee"
+                           class="form-control"
+                           placeholder="Ví dụ: 2000000" />
+                </div>
+
+                <button class="btn btn-primary" type="submit" style="width:100%;">
+                    🔍 Tìm kiếm
+                </button>
+
+                @if (Model.HasSearched)
+                {
+                    <a class="btn btn-ghost" style="width:100%; margin-top:8px; text-align:center;"
+                       asp-controller="Courses" asp-action="Search">
+                        ✕ Xóa bộ lọc
+                    </a>
+                }
+            </form>
+        </div>
+
+        <div class="info-box mt-16">
+            <h3>💡 Gợi ý tìm kiếm</h3>
+            <p>Thử URL:</p>
+            <p style="font-family:monospace; font-size:12px; color:var(--accent); word-break:break-all;">
+                /Courses/Search?keyword=lập+trình&minFee=2000000
+            </p>
+            <p>Hoặc tìm theo Khoa:</p>
+            <p style="font-family:monospace; font-size:12px; color:var(--accent); word-break:break-all;">
+                /Courses/Search?department=CNTT
+            </p>
+        </div>
+    </aside>
+
+    <div>
+        @if (!Model.HasSearched)
+        {
+            <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <div class="empty-title">Nhập từ khóa để bắt đầu</div>
+                <div class="empty-subtitle">Dùng bộ lọc bên trái để tìm kiếm khóa học</div>
+            </div>
+        }
+        else
+        {
+            @* Bài tập 3: kết quả là Partial View riêng *@
+            <partial name="_SearchResultTable" model="Model.Results" />
+        }
+    </div>
+</div>

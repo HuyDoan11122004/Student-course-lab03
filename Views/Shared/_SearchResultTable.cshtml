@@ -1,0 +1,56 @@
+@* Bài tập 3: Partial View riêng cho bảng kết quả tìm kiếm *@
+@model List<CoursesCatalog.Mvc.ViewModels.CourseListItemViewModel>
+
+@if (Model.Count == 0)
+{
+    @* Bài tập 4: thông báo khi không tìm thấy *@
+    <div class="alert alert-warning">
+        <span class="alert-icon">🔍</span>
+        <span>Không tìm thấy khóa học phù hợp. Vui lòng thử từ khóa hoặc bộ lọc khác.</span>
+    </div>
+}
+else
+{
+    <p class="text-muted mb-16" style="font-size:14px;">
+        Tìm thấy <strong class="text-accent">@Model.Count</strong> khóa học
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã KH</th>
+                    <th>Tên khóa học</th>
+                    <th>Khoa</th>
+                    <th>Giảng viên</th>
+                    <th>TC</th>
+                    <th>Học phí</th>
+                    <th>Sĩ số</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td><span class="course-code" style="font-size:11px;">@c.CourseCode</span></td>
+                        <td style="font-weight:600; color:var(--text);">@c.Name</td>
+                        <td><span class="dept-tag">@c.Department</span></td>
+                        <td style="color:var(--text-muted);">@c.Instructor</td>
+                        <td style="text-align:center;">@c.Credits</td>
+                        <td style="color:var(--accent); font-weight:600;">@c.TuitionFee.ToString("N0") ₫</td>
+                        <td>@c.Enrolled/@c.Capacity</td>
+                        <td><span class="badge @c.EnrollmentBadgeClass">@c.EnrollmentStatus</span></td>
+                        <td>
+                            <a class="btn btn-ghost btn-sm"
+                               asp-controller="Courses"
+                               asp-action="Detail"
+                               asp-route-id="@c.Id">Chi tiết</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
